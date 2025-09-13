@@ -1,180 +1,261 @@
 ---
-import astroLogo from '../assets/astro.svg';
-import background from '../assets/background.svg';
 ---
-<div>
-	<h1>
-	
 
-	</h1>
+<header class="bayern-header" role="banner">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Inicio">
+      <!-- Reemplaza la ruta por tu logo (con permiso de uso) -->
+      <!-- Sugerencia: /assets/bayern-logo.svg -->
+      <div class="logo" aria-hidden="true">
+        <!-- Placeholder simple en lugar de un logo con marca registrada -->
+        <span class="badge">FCB</span>
+      </div>
+      <div class="brand-text">
+        <span class="club">FC Bayern München</span>
+        <span class="motto">Mia san mia</span>
+      </div>
+    </a>
 
+    <nav id="primary-nav" class="nav" aria-label="Navegación principal" data-open="false">
+      <a href="#plantel" class="nav-link">Plantel</a>
+      <a href="#calendario" class="nav-link">Calendario</a>
+      <a href="#noticias" class="nav-link">Noticias</a>
+      <a href="#tienda" class="nav-link cta">Tienda</a>
+    </nav>
 
-</div>
+    <button class="hamburger"
+            aria-controls="primary-nav"
+            aria-expanded="false"
+            aria-label="Abrir menú">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+</header>
 
 <style>
-	#background {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		z-index: -1;
-		filter: blur(100px);
-	}
+  :root {
+    --bg: #000000;
+    --text: #ffffff;
+    --muted: #c7c7c7;
+    --bayern-red: #DC052D; /* rojo característico */
+    --bayern-red-dark: #a3001f;
+    --hover: #f2f2f2;
+  }
 
-	#container {
-		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
-		height: 100%;
-	}
+  .bayern-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    color: var(--text);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    isolation: isolate;
+  }
 
-	main {
-		height: 100%;
-		display: flex;
-		justify-content: center;
-	}
+  .bayern-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--bayern-red), var(--bayern-red-dark) 70%, transparent);
+    opacity: 0.85;
+    pointer-events: none;
+  }
 
-	#hero {
-		display: flex;
-		align-items: start;
-		flex-direction: column;
-		justify-content: center;
-		padding: 16px;
-	}
+  .container {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 0.75rem 1rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+  }
 
-	h1 {
-		font-size: 22px;
-		margin-top: 0.25em;
-	}
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text);
+    min-width: 0;
+  }
 
-	#links {
-		display: flex;
-		gap: 16px;
-	}
+  .logo .badge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: radial-gradient(80% 80% at 30% 30%, #ff5a76, var(--bayern-red));
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
 
-	#links a {
-		display: flex;
-		align-items: center;
-		padding: 10px 12px;
-		color: #111827;
-		text-decoration: none;
-		transition: color 0.2s;
-	}
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
 
-	#links a:hover {
-		color: rgb(78, 80, 86);
-	}
+  .club {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.2px;
+  }
 
-	#links a svg {
-		height: 1em;
-		margin-left: 8px;
-	}
+  .motto {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
 
-	#links a.button {
-		color: white;
-		background: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
-		box-shadow:
-			inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-			inset 0 -2px 0 rgba(0, 0, 0, 0.24);
-		border-radius: 10px;
-	}
+  .nav {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
 
-	#links a.button:hover {
-		color: rgb(230, 230, 230);
-		box-shadow: none;
-	}
+  .nav-link {
+    position: relative;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color .2s ease;
+  }
 
-	pre {
-		font-family:
-			ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono',
-			monospace;
-		font-weight: normal;
-		background: linear-gradient(14deg, #d83333 0%, #f041ff 100%);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-clip: text;
-		margin: 0;
-	}
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 2px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--bayern-red), var(--bayern-red-dark));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+  }
 
-	h2 {
-		margin: 0 0 1em;
-		font-weight: normal;
-		color: #111827;
-		font-size: 20px;
-	}
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--hover);
+    outline: none;
+  }
 
-	p {
-		color: #4b5563;
-		font-size: 16px;
-		line-height: 24px;
-		letter-spacing: -0.006em;
-		margin: 0;
-	}
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
 
-	code {
-		display: inline-block;
-		background:
-			linear-gradient(66.77deg, #f3cddd 0%, #f5cee7 100%) padding-box,
-			linear-gradient(155deg, #d83333 0%, #f041ff 18%, #f5cee7 45%) border-box;
-		border-radius: 8px;
-		border: 1px solid transparent;
-		padding: 6px 8px;
-	}
+  .nav-link.cta {
+    background: var(--bayern-red);
+    border: 1px solid color-mix(in oklab, var(--bayern-red), #000 20%);
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    box-shadow: 0 0 0 transparent, 0 4px 14px rgba(220,5,45,0.25) inset;
+  }
 
-	.box {
-		padding: 16px;
-		background: rgba(255, 255, 255, 1);
-		border-radius: 16px;
-		border: 1px solid white;
-	}
+  .nav-link.cta:hover,
+  .nav-link.cta:focus-visible {
+    filter: brightness(1.05);
+  }
 
-	#news {
-		position: absolute;
-		bottom: 16px;
-		right: 16px;
-		max-width: 300px;
-		text-decoration: none;
-		transition: background 0.2s;
-		backdrop-filter: blur(50px);
-	}
+  .hamburger {
+    inline-size: 40px;
+    block-size: 40px;
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    cursor: pointer;
+    place-content: center;
+  }
+  .hamburger .bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #fff;
+    margin: 3px auto;
+    transition: transform .2s ease, opacity .2s ease;
+  }
 
-	#news:hover {
-		background: rgba(255, 255, 255, 0.55);
-	}
+  /* Responsive */
+  @media (max-width: 900px) {
+    .container {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "brand hamburger"
+        "nav nav";
+      row-gap: 0.25rem;
+    }
+    .brand { grid-area: brand; }
+    .hamburger { grid-area: hamburger; display: grid; }
+    .nav {
+      grid-area: nav;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .25s ease;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 0;
+    }
+    .nav[data-open="true"] {
+      max-height: 240px;
+      padding-top: 0.5rem;
+    }
+    .nav-link {
+      padding: 0.7rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+    }
+    .nav-link::after { display: none; }
+    .nav-link.cta { align-self: flex-start; }
+  }
 
-	@media screen and (max-height: 368px) {
-		#news {
-			display: none;
-		}
-	}
-
-	@media screen and (max-width: 768px) {
-		#container {
-			display: flex;
-			flex-direction: column;
-		}
-
-		#hero {
-			display: block;
-			padding-top: 10%;
-		}
-
-		#links {
-			flex-wrap: wrap;
-		}
-
-		#links a.button {
-			padding: 14px 18px;
-		}
-
-		#news {
-			right: 16px;
-			left: 16px;
-			bottom: 2.5rem;
-			max-width: 100%;
-		}
-
-		h1 {
-			line-height: 1.5;
-		}
-	}
+  /* Accesibilidad y motion */
+  .nav-link:focus-visible,
+  .hamburger:focus-visible,
+  .brand:focus-visible {
+    outline: 2px solid var(--bayern-red);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
 </style>
+
+<script type="module">
+  const header = document.querySelector('.bayern-header');
+  const btn = header?.querySelector('.hamburger');
+  const nav = header?.querySelector('#primary-nav');
+
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      const isOpen = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', String(!isOpen));
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.setAttribute('aria-label', !isOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+
+    // Cierra el menú si cambias el tamaño a desktop
+    const mq = window.matchMedia('(min-width: 901px)');
+    mq.addEventListener('change', (e) => {
+      if (e.matches) {
+        nav.setAttribute('data-open', 'false');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Abrir menú');
+      }
+    });
+  }
+</script>
