@@ -1,0 +1,42 @@
+---
+// Carga estilos globales (opcional, si tienes este archivo)
+import "../styles/global.css";
+
+// Importa tus componentes
+import Header from "../components/Header.astro";
+import Content from "../components/Content.astro";
+import Footer from "../components/Footer.astro";
+
+// Data opcional para el <head>
+const site = {
+  title: "Mi sitio con Astro",
+  description: "Página de inicio que usa Header, Content y Footer."
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header />
+
+    <main id="contenido" class="flex-1">
+      <!-- Si Content usa <slot />, puedes pasarle contenido aquí -->
+      <Content />
+      {/*
+      Ejemplo con slot:
+      <Content>
+        <h2>Bienvenido 👋</h2>
+        <p>Este texto entra en el slot de Content.</p>
+      </Content>
+      */}
+    </main>
+
+    <Footer />
+  </body>
+</html>
